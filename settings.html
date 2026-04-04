@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setări Principale - Spark AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/settings-page.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="layout-wrapper">
+        <aside class="sidebar settings-sidebar">
+            <div class="sidebar-header" style="padding-bottom: 24px;">
+                <a href="index.html" class="minimal-settings-btn" style="width: auto;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Înapoi la Chat
+                </a>
+            </div>
+            <nav class="settings-nav">
+                <button class="settings-tab-btn active" data-tab="tab-aspect"><i class="fa-solid fa-palette"></i> Aspect Cromatic</button>
+                <button class="settings-tab-btn" data-tab="tab-cont"><i class="fa-solid fa-user"></i> Cont & Profil</button>
+                <button class="settings-tab-btn" data-tab="tab-date"><i class="fa-solid fa-database"></i> Date Locale</button>
+            </nav>
+        </aside>
+
+        <main class="settings-main-container">
+            <div class="settings-content">
+                <h1 class="settings-title">Configurație Sistem</h1>
+
+                <!-- Tab: Teme / Aspect -->
+                <div class="settings-tab-content active" id="tab-aspect">
+                    <div class="settings-card">
+                        <h3>Culoare de Accent</h3>
+                        <p class="settings-desc">Selectează culoarea preferată. Sistemul va compila modificarea pe toate elementele cheie ale aplicației instantaneu.</p>
+                        
+                        <div class="custom-select-wrapper" id="accentColorSelectWrapper" style="max-width: 250px;">
+                            <button class="custom-select-btn" id="accentColorBtn" aria-expanded="false">
+                                <div class="selected-color-info">
+                                    <span class="color-circle" style="background: #ffffff;" id="activeColorCircle"></span>
+                                    <span id="accentColorLabel">Default (Normal)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-down custom-chevron"></i>
+                            </button>
+                            <div class="custom-select-dropdown" id="accentColorDropdown" aria-hidden="true">
+                                <button class="color-option active" data-color="#ffffff" data-name="Default (Normal)">
+                                    <span class="color-circle" style="background: #ffffff;"></span> Default (Normal)
+                                </button>
+                                <button class="color-option" data-color="#2ecc71" data-name="Verde Neon">
+                                    <span class="color-circle" style="background: #2ecc71;"></span> Verde Neon
+                                </button>
+                                <button class="color-option" data-color="#3498db" data-name="Albastru Clar">
+                                    <span class="color-circle" style="background: #3498db;"></span> Albastru Clar
+                                </button>
+                                <button class="color-option" data-color="#e74c3c" data-name="Roșu Vișină">
+                                    <span class="color-circle" style="background: #e74c3c;"></span> Roșu Vișină
+                                </button>
+                                <button class="color-option" data-color="#9b59b6" data-name="Violet Regal">
+                                    <span class="color-circle" style="background: #9b59b6;"></span> Violet Regal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Utilizator -->
+                <div class="settings-tab-content" id="tab-cont">
+                    <div class="settings-card">
+                        <h3>Date Personale</h3>
+                        <p class="settings-desc">Completează un nume pentru ca asistentul IA să îți cunoască identitatea pe parcursul sesiunii.</p>
+                        
+                        <div style="margin-top: 1rem;">
+                            <label style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 6px; display: block;">Cum te numești?</label>
+                            <div style="display: flex; gap: 12px; max-width: 400px;">
+                                <input type="text" id="userNameInput" class="custom-text-input" placeholder="Ex: Alexandru Anton">
+                                <button id="saveNameBtn" class="primary-modal-btn" style="width: auto; padding: 0 24px;">Salvează</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Date Locale (Privacy) -->
+                <div class="settings-tab-content" id="tab-date">
+                    <div class="settings-card danger-zone">
+                        <h3>Memorie & Confidențialitate</h3>
+                        <p class="settings-desc">Sistemul utilizează LocalStorage pentru a opera fluid pe mașina ta. Această distrugere este permanentă.</p>
+                        <button class="danger-btn-outline" id="wipeDataBtn" style="margin-top: 1rem;">
+                            <i class="fa-solid fa-trash"></i> Șterge Cache-ul (Reset)
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Motoarele logice -->
+    <script src="js/settings.js"></script>
+    <script src="js/settings-page.js"></script>
+</body>
+</html>

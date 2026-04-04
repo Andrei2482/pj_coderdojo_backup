@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark ChatBot Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/variables.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="layout-wrapper">
+<aside class="sidebar">
+<div class="sidebar-header">
+<h1 class="brand-title">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.8;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+Spark AI
+</h1>
+<button class="new-chat-btn" aria-label="Începe chat nou">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+<span>Chat Nou</span>
+</button>
+</div>
+<nav class="history-list" aria-label="Istoric conversații">
+<div class="history-item active" id="demoSidebarChat">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span class="history-title" id="sidebarChatTitle">Despre API Rest</span>
+<div class="history-actions">
+<button class="action-icon-btn sidebar-rename-btn" title="Redenumește"><i class="fa-solid fa-pen"></i></button>
+<button class="action-icon-btn sidebar-delete-btn" title="Șterge"><i class="fa-solid fa-trash"></i></button>
+</div>
+</div>
+<div class="history-item">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span class="history-title">Calcul matricial complex</span>
+<div class="history-actions">
+<button class="action-icon-btn sidebar-rename-btn" title="Redenumește"><i class="fa-solid fa-pen"></i></button>
+<button class="action-icon-btn sidebar-delete-btn" title="Șterge"><i class="fa-solid fa-trash"></i></button>
+</div>
+</div>
+<div class="history-item">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span class="history-title">Optimizare CSS Grid</span>
+<div class="history-actions">
+<button class="action-icon-btn sidebar-rename-btn" title="Redenumește"><i class="fa-solid fa-pen"></i></button>
+<button class="action-icon-btn sidebar-delete-btn" title="Șterge"><i class="fa-solid fa-trash"></i></button>
+</div>
+</div>
+</nav>
+<div class="sidebar-footer" style="padding: 12px 16px; border-top: 1px solid var(--sidebar-border);">
+<a href="settings.html" class="minimal-settings-btn" aria-label="Setări Sistem">
+<i class="fa-solid fa-gear"></i> Setări Sistem
+</a>
+</div>
+</aside>
+<main class="chat-container">
+<header class="chat-header">
+<div class="chat-header-left">
+<h2 class="current-chat-title">
+<span class="pulse-dot"></span>
+<span id="headerChatTitle">Despre API Rest</span>
+</h2>
+</div>
+
+<div class="chat-header-center">
+<div class="model-switcher-container">
+<button class="model-switcher-btn" id="modelSwitcherBtn" aria-expanded="false">
+<span class="model-icon" id="currentModelIcon"><i class="fa-solid fa-bolt"></i></span>
+<span class="model-name" id="currentModelName">Smart</span>
+<span class="model-badge" id="currentModelBadge">Default</span>
+<i class="fa-solid fa-chevron-down chevron-icon"></i>
+</button>
+<div class="model-dropdown-menu" id="modelDropdown" aria-hidden="true">
+<button class="model-item" data-model="creative" data-icon="fa-palette" data-name="Creative">
+<i class="fa-solid fa-palette"></i>
+<div class="model-info">
+<span>Creative</span>
+<small>Original și expresiv.</small>
+</div>
+</button>
+<button class="model-item" data-model="balanced" data-icon="fa-scale-balanced" data-name="Balanced">
+<i class="fa-solid fa-scale-balanced"></i>
+<div class="model-info">
+<span>Balanced</span>
+<small>Rapiditate fluentă.</small>
+</div>
+</button>
+<button class="model-item" data-model="precise" data-icon="fa-bullseye" data-name="Precise">
+<i class="fa-solid fa-bullseye"></i>
+<div class="model-info">
+<span>Precise</span>
+<small>Date strict concise.</small>
+</div>
+</button>
+<button class="model-item active" data-model="smart" data-icon="fa-bolt" data-name="Smart" data-badge="Default">
+<i class="fa-solid fa-bolt"></i>
+<div class="model-info">
+<span>Smart <span class="model-badge">Default</span></span>
+<small>Modul nostru AI general.</small>
+</div>
+</button>
+</div>
+</div>
+</div>
+
+<div class="chat-header-right" id="chatControlsContainer">
+<button class="icon-action-btn" id="shareBtn" aria-label="Share Chat">
+<i class="fa-solid fa-share-nodes"></i>
+</button>
+<button class="icon-action-btn" id="optionsMenuBtn" aria-expanded="false" aria-label="Opțiuni chat">
+<i class="fa-solid fa-ellipsis-vertical"></i>
+</button>
+<div class="dropdown-menu" id="optionsDropdown" aria-hidden="true">
+<button class="dropdown-item" id="headerRenameBtn"><i class="fa-solid fa-pen"></i>Redenumește Chat</button>
+<button class="dropdown-item"><i class="fa-solid fa-box-archive"></i>Arhivare Chat</button>
+<button class="dropdown-item"><i class="fa-solid fa-file-export"></i>Exportă Date</button>
+<button class="dropdown-item danger"><i class="fa-solid fa-trash"></i>Șterge Chat</button>
+</div>
+</div>
+</header>
+<div class="chat-messages-area" id="messagesArea">
+<div class="message bot-message">
+<div class="message-avatar">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2zm0 6c1.7 0 3 1.3 3 3v11c0 .6-.4 1-1 1s-1-.4-1-1v-2h-2v2c0 .6-.4 1-1 1s-1-.4-1-1v-11c0-1.7 1.3-3 3-3z"></path></svg>
+</div>
+<div class="message-bubble">
+Salut! Cum te pot ajuta astăzi? Scrie un mesaj în secțiunea de mai jos pentru a interacționa cu mine.
+</div>
+</div>
+</div>
+<div class="chat-input-area">
+<form class="input-form" id="chatForm">
+<div class="input-wrapper">
+<textarea id="messageInput" class="message-input" placeholder="Scrie mesajul tău aici..." rows="1"></textarea>
+<button type="submit" class="send-btn" id="sendBtn" aria-label="Trimite mesaj">
+<i class="fa-solid fa-arrow-up"></i>
+</button>
+</div>
+</form>
+<p class="footer-note">Spark AI poate produce informații inexacte despre persoane, locații sau fapte.</p>
+</div>
+</main>
+</div>
+
+<!-- Modal pentru Share -->
+<div class="modal-overlay" id="shareModal" aria-hidden="true">
+<div class="modal-content">
+<div class="modal-header">
+<h3>Distribuie Chat-ul</h3>
+<button class="icon-action-btn close-modal-btn" id="closeShareModal" aria-label="Închide">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<div class="modal-body">
+<div class="share-link-wrapper">
+<input type="text" id="shareLinkInput" readonly value="https://sparkai.app/c/x8f9d2A">
+<button id="copyShareLinkBtn" aria-label="Copiază link"><i class="fa-solid fa-copy"></i></button>
+</div>
+<div class="social-share-grid">
+<button class="social-btn whatsapp" id="shareWhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+<button class="social-btn facebook" id="shareFacebook"><i class="fa-brands fa-facebook-f"></i></button>
+<button class="social-btn instagram" id="shareInstagram"><i class="fa-brands fa-instagram"></i></button>
+<button class="social-btn native" id="shareNative"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal pentru Redenumire Navbar -->
+<div class="modal-overlay" id="renameModal" aria-hidden="true">
+<div class="modal-content">
+<div class="modal-header">
+<h3>Redenumește Chat-ul</h3>
+<button class="icon-action-btn close-modal-btn" id="closeRenameModal" aria-label="Închide">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<div class="modal-body">
+<div class="modal-input-wrapper">
+<input type="text" id="renameModalInput" value="">
+</div>
+<button id="saveRenameModalBtn" class="primary-modal-btn">Salvează Titlul</button>
+</div>
+</div>
+</div>
+
+
+
+<script src="js/settings.js"></script>
+<script src="js/rename.js"></script>
+<script src="js/switcher.js"></script>
+<script src="js/dropdown.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
